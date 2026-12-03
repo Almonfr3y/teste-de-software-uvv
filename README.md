@@ -1,5 +1,7 @@
 # Teste de Software — UVV
 
+[![CI](https://github.com/Almonfr3y/teste-de-software-uvv/actions/workflows/ci.yml/badge.svg)](https://github.com/Almonfr3y/teste-de-software-uvv/actions/workflows/ci.yml)
+
 Entregas práticas da disciplina de Teste de Software (Engenharia de Software, 3º período, UVV).
 
 | Pasta | Conteúdo | Ferramentas |
