@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unidade:
+    name: Entrega 3 — testes de unidade (Jest)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Entrega3_CalculadoraTestesUnidade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx jest --coverage
+
+  e2e:
+    name: Entrega 4 — testes E2E (Playwright)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Entrega4_SauceDemoTestesE2E
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps firefox chromium
+      # os casos marcados @defeito-conhecido falham de propósito (defeitos reais do Swag Labs)
+      - run: npm run test:sem-defeitos-conhecidos
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: relatorio-playwright
+          path: Entrega4_SauceDemoTestesE2E/playwright-report
