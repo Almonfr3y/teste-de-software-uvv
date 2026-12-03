@@ -1,0 +1,15 @@
+{
+  "name": "calculadora-testes-unidade",
+  "version": "1.0.0",
+  "description": "Entrega 3 - Teste de Software (UVV): calculadora criada com IA e testes de unidade automatizados com Jest",
+  "main": "src/calculadora.js",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "author": "Miguel Astori Almonfrey",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

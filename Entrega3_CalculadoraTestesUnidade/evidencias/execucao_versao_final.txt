@@ -1,0 +1,74 @@
+PASS tests/calculadora.test.js
+  RF-01 — Operações aritméticas básicas
+    CEN-01.01 — Soma
+      ✓ CT-U-001 somar dois inteiros positivos (2 ms)
+      ✓ CT-U-002 somar um positivo e um negativo
+      ✓ CT-U-003 somar com zero (elemento neutro)
+      ✓ CT-U-004 somar decimais (0.1 + 0.2 = 0.3)
+    CEN-01.02 — Subtração
+      ✓ CT-U-005 subtrair resultando em positivo
+      ✓ CT-U-006 subtrair resultando em negativo
+      ✓ CT-U-007 subtrair decimais (0.3 - 0.1 = 0.2)
+    CEN-01.03 — Multiplicação
+      ✓ CT-U-008 multiplicar dois inteiros
+      ✓ CT-U-009 multiplicar por número negativo
+      ✓ CT-U-010 multiplicar negativo por zero resulta em 0 (sem sinal)
+      ✓ CT-U-011 multiplicar decimais (1.1 × 3 = 3.3)
+    CEN-01.04 — Divisão
+      ✓ CT-U-012 dividir com resultado exato
+      ✓ CT-U-013 dividir com resultado decimal
+      ✓ CT-U-014 dividir com dízima é arredondado a 10 casas
+      ✓ CT-U-015 dividir zero por um número resulta em 0
+  RF-02 — Divisão por zero
+    CEN-02.01 — Divisor igual a zero
+      ✓ CT-U-016 dividir número positivo por zero lança erro (11 ms)
+      ✓ CT-U-017 dividir zero por zero lança erro (1 ms)
+      ✓ CT-U-018 dividir por zero negativo (-0) lança erro (1 ms)
+    CEN-02.02 — Divisor próximo de zero (valor-limite)
+      ✓ CT-U-019 dividir por 0.0001 não lança erro
+  RF-03 — Validação dos operandos
+    CEN-03.01 — Tipos inválidos
+      ✓ CT-U-020 rejeitar operando do tipo texto numérico (2 ms)
+      ✓ CT-U-021 rejeitar operando do tipo null (1 ms)
+      ✓ CT-U-022 rejeitar operando do tipo undefined (1 ms)
+      ✓ CT-U-023 rejeitar operando do tipo booleano (1 ms)
+      ✓ CT-U-024 rejeitar operando do tipo array (1 ms)
+    CEN-03.02 — Números não finitos
+      ✓ CT-U-025 rejeitar operando NaN
+      ✓ CT-U-026 rejeitar operando Infinity (1 ms)
+      ✓ CT-U-027 rejeitar operando -Infinity (1 ms)
+    CEN-03.03 — Validação em todas as operações
+      ✓ CT-U-028 todas as operações rejeitam texto (2 ms)
+  RF-04 — Operações avançadas
+    CEN-04.01 — Potência
+      ✓ CT-U-029 potência com expoente positivo (1 ms)
+      ✓ CT-U-030 potência com expoente zero
+      ✓ CT-U-031 potência com expoente negativo
+      ✓ CT-U-032 potência com expoente fracionário (raiz)
+      ✓ CT-U-033 zero elevado a expoente negativo lança erro (1 ms)
+    CEN-04.02 — Raiz quadrada
+      ✓ CT-U-034 raiz de quadrado perfeito
+      ✓ CT-U-035 raiz de zero (1 ms)
+      ✓ CT-U-036 raiz não exata arredondada a 10 casas
+      ✓ CT-U-037 raiz de número negativo lança erro
+  RF-05 — Resultado finito
+    CEN-05.01 — Estouro de capacidade (overflow)
+      ✓ CT-U-038 multiplicação que excede o maior número lança erro
+      ✓ CT-U-039 soma que excede o maior número lança erro (1 ms)
+      ✓ CT-U-040 potência que excede o maior número lança erro
+    CEN-05.02 — Resultado indefinido
+      ✓ CT-U-041 raiz cúbica de negativo via potência lança erro
+    CEN-05.03 — Números grandes dentro do limite
+      ✓ CT-U-042 multiplicação com resultado grande e finito é preservada (1 ms)
+
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |     100 |      100 |     100 |     100 |                   
+ calculadora.js |     100 |      100 |     100 |     100 |                   
+----------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       42 passed, 42 total
+Snapshots:   0 total
+Time:        0.279 s, estimated 1 s
+Ran all test suites.

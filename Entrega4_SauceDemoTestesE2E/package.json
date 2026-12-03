@@ -1,0 +1,16 @@
+{
+  "name": "saucedemo-testes-e2e",
+  "version": "1.0.0",
+  "description": "Entrega 4 - Teste de Software (UVV): testes E2E do Swag Labs (saucedemo.com) com Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:sem-defeitos-conhecidos": "playwright test --grep-invert @defeito-conhecido",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "author": "Miguel Astori Almonfrey",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  }
+}
